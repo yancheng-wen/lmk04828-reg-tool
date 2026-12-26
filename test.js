@@ -10,7 +10,7 @@ const texts = [sample.join('\n'),'R0 (INIT)\t0x000090\r\nR0 0x000010 # reset','0
 for(const text of texts){
   const expected = text.trim().split('\n').map(l=>l.match(/[0-9A-F]{6}/)[0]);
   const {files} = convert(text);
-  for (const name of ['lmk_rom.v','lmk_case.v']) {
+  for (const name of ['lmk_rom.v','lmk_case.v','lmk04828_ctrl.v']) {
     assert.deepEqual([...files[name].matchAll(/24'h([A-F0-9]{6})/g)].slice(0,-1).map(m=>m[1]),expected);
   }
   assert.deepEqual(files['profile.hex'].trim().split('\n'),expected);
